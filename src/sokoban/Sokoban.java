@@ -9,7 +9,8 @@ import java.util.*;
 public class Sokoban extends JFrame implements ActionListener, KeyListener {
 
 	JLabel[][] gameGrid;
-	JLabel stepsLabel; 
+	JLabel stepsLabel;
+	JLabel levelLabel;
 	JPanel gamePanel; 
 	JPanel stepsPanel;
 	
@@ -33,15 +34,17 @@ public class Sokoban extends JFrame implements ActionListener, KeyListener {
 	
 
 	public Sokoban() {
-		game = new SokobanGame (level);
-		sprites = new HashMap<String,ImageIcon>(); 
+		game = new SokobanGame(level);
+		sprites = new HashMap<String, ImageIcon>();
 		gameGrid = new JLabel[12][12];
 		gameGridWidth = gameGrid[0].length;
 		gameGridHeight = gameGrid.length;
-		// mapNames = new String[5];
-		gamePanel = new JPanel(); 
-		stepsPanel = new JPanel(); 
-		stepsLabel = new JLabel( 
+
+		gamePanel = new JPanel();
+		stepsPanel = new JPanel();
+
+		levelLabel = new JLabel("Level: " + level);
+		stepsLabel = new JLabel(
 			new StringBuilder()
 				.append("Steps taken: ")
 				.append(game.getMap().getStepCount())
@@ -52,6 +55,7 @@ public class Sokoban extends JFrame implements ActionListener, KeyListener {
 		gamePanel.setLayout(new GridLayout(gameGridHeight, gameGridWidth));
 		stepsPanel.setLayout(new GridLayout(1, 1));
 		stepsPanel.add(stepsLabel);
+		stepsPanel.add(levelLabel);
 
 		for (int y = 0; y < gameGridHeight; y++) { 
 			for (int x = 0; x < gameGridWidth; x++) { 
@@ -212,6 +216,7 @@ public class Sokoban extends JFrame implements ActionListener, KeyListener {
 
 	            if (isLevelComplete) {
 	                level++; // set next level
+					levelLabel.setText("Level: " + level);
 
 	                // If not the last level, show level completion message
 	                if (level < 7) {
